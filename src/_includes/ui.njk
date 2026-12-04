@@ -1,0 +1,35 @@
+{% macro icon(name) %}<span class="icon" data-icon="{{ name }}" aria-hidden="true"></span>{% endmacro %}
+{% macro heading(label, title, description) %}
+<header class="view-heading">
+  <p class="section-label">{{ label }}</p>
+  <h1>{{ title }}<span aria-hidden="true">.</span></h1>
+  <p>{{ description }}</p>
+</header>
+{% endmacro %}
+{% macro notes(posts, flags) %}
+<ul class="note-list">
+  {% for post in posts %}
+  <li data-note="{{ post.url | escape }}" data-category="{{ post.data.category | escape }}"{% if flags == 'saved' %} hidden{% endif %}>
+    <a class="note-row" href="{{ post.url | escape }}">
+      <span class="note-category">{{ post.data.category | escape }} <span aria-hidden="true">/</span> {{ post.data.readTime | escape }}</span>
+      <strong>{{ post.data.title | escape }}</strong>
+      <span class="note-description">{{ post.data.excerpt | escape }}</span>
+      {{ icon('chevron') }}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+{% macro workLines(tracks, expanded) %}
+<ol class="work-lines{% if expanded %} work-lines-expanded{% endif %}">
+  {% for track in tracks %}
+  <li class="line-{{ track.tone }}">
+    <a href="/work/{{ track.id }}/">
+      <span class="line-marker" aria-hidden="true"></span>
+      <span><small>{{ track.label }}</small><strong>{{ track.title }}</strong>{% if expanded %}<span class="work-description">{{ track.summary }}</span>{% endif %}</span>
+      {{ icon('chevron') }}
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}

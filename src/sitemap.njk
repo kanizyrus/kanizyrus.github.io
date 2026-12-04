@@ -19,7 +19,12 @@ eleventyExcludeFromCollections: true
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  {%- for post in collections.posts | reverse %}
+  <url><loc>{{ site.url }}/work/</loc></url>
+  <url><loc>{{ site.url }}/after-hours/</loc></url>
+  {%- for track in tracks %}
+  <url><loc>{{ site.url }}/work/{{ track.id }}/</loc></url>
+  {%- endfor %}
+  {%- for post in collections.posts %}
   <url>
     <loc>{{ site.url }}{{ post.url }}</loc>
     <lastmod>{{ post.date | isoDate }}</lastmod>

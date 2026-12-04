@@ -1,29 +1,24 @@
 ---
 layout: base.njk
 navActive: essays
-extraCss:
-  - pages.css
+viewLabel: Field notes
 ---
-
-<main class="page">
-  <div class="container">
-    <a href="/blog/" class="post-back" data-reveal>← Essays</a>
-
-    <article class="post">
-      <header class="post__header" data-reveal>
-        <h1 class="post__title">{{ title }}</h1>
-        <div class="post__meta">
-          <span class="post-meta__date">{{ date | formatDate }}</span>
-          <span class="post-meta__dot"></span>
-          <span class="post-meta__read-time">{{ readTime }}</span>
-          <span class="post-meta__dot"></span>
-          <span class="post-meta__category">{{ category }}</span>
-        </div>
-      </header>
-
-      <div class="post__body" data-reveal>
-        {{ content | safe }}
+{% from "ui.njk" import icon %}
+<div class="reader">
+  <div class="reader-toolbar">
+    <a class="back-link" href="/blog/">{{ icon('back') }} Field notes</a>
+    <div class="reader-controls enhancement">
+      <div class="appearance" role="group" aria-label="Reading appearance">
+        <button type="button" data-appearance="paper" aria-pressed="true">Paper</button>
+        <button type="button" data-appearance="night" aria-pressed="false">Night</button>
       </div>
-    </article>
+      <button class="utility-button bookmark-button" type="button" data-save="{{ page.url | escape }}" aria-pressed="false">{{ icon('saved') }}<span>Save note</span></button>
+    </div>
   </div>
-</main>
+  <article class="article-surface">
+    <p class="section-label">{{ category | escape }} <span aria-hidden="true">/</span> {{ readTime | escape }} <span aria-hidden="true">/</span> <time datetime="{{ date | isoDate }}">{{ date | formatDate }}</time></p>
+    <h1>{{ title | escape }}</h1>
+    <p class="article-intro">{{ excerpt | escape }}</p>
+    <div class="article-body">{{ content | safe }}</div>
+  </article>
+</div>

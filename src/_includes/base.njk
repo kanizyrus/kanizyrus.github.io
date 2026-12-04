@@ -1,78 +1,86 @@
+{% from "ui.njk" import icon %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="{{ description or site.description }}">
-  <title>{{ title }}{% if title != site.title %} — {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ (description or excerpt or site.description) | escape }}">
+  <meta name="theme-color" content="#101418">
+  <meta name="color-scheme" content="dark light">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <title>{{ title | escape }}{% if title != site.title %} — {{ site.title }}{% endif %}</title>
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description or excerpt or site.description }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ (description or excerpt or site.description) | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:type" content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
+  <meta property="og:type" content="{% if readTime %}article{% else %}website{% endif %}">
   <meta property="og:image" content="{{ site.url }}/assets/og-image.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ title }}">
-  <meta name="twitter:description" content="{{ description or excerpt or site.description }}">
+  <meta name="twitter:title" content="{{ title | escape }}">
+  <meta name="twitter:description" content="{{ (description or excerpt or site.description) | escape }}">
   <meta name="twitter:image" content="{{ site.url }}/assets/og-image.png">
 
   <!-- RSS -->
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
 
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/after-hours/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/reset.css">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/nav.css">
-  {%- if extraCss %}
-  {%- for css in extraCss %}
-  <link rel="stylesheet" href="/css/{{ css }}">
-  {%- endfor %}
-  {%- endif %}
-  <link rel="stylesheet" href="/css/animations.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/after-hours.css">
+  <script src="/js/after-hours.js" defer></script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
-
-  <nav class="nav" id="main-nav" aria-label="Main navigation">
-    <div class="nav__inner">
-      <a href="/" class="nav__logo">Kaniz<span class="dot">.</span>Dev</a>
-      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav__links" id="nav-links">
-        <a href="/blog/" class="nav__link{% if navActive == 'essays' %} nav__link--active{% endif %}">Essays</a>
-        <a href="/about/" class="nav__link{% if navActive == 'about' %} nav__link--active{% endif %}">About</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="identity" href="/" aria-label="KANIZ.DEV overview">
+        <img src="/assets/after-hours/favicon.png" width="44" height="44" alt="">
+        <span><strong>KANIZ<span class="amber">.</span>DEV</strong><small>Bangkok After Hours</small></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="/"{% if navActive == 'overview' %} aria-current="page"{% endif %}>{{ icon('overview') }}<span>Overview</span></a>
+        <a href="/blog/"{% if navActive == 'essays' %} aria-current="{% if page.url == '/blog/' %}page{% else %}location{% endif %}"{% endif %}>{{ icon('notes') }}<span>Field notes</span></a>
+        <a href="/work/"{% if navActive == 'work' %} aria-current="{% if page.url == '/work/' %}page{% else %}location{% endif %}"{% endif %}>{{ icon('work') }}<span>Work</span></a>
+        <a href="/after-hours/"{% if navActive == 'after-hours' %} aria-current="page"{% endif %}>{{ icon('after-hours') }}<span>After hours</span></a>
+        <a href="/reading-list/"{% if navActive == 'saved' %} aria-current="page"{% endif %}>{{ icon('saved') }}<span>Saved</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Ping-Hsien Lin</p>
+        <a href="/about/"{% if navActive == 'about' %} aria-current="page"{% endif %}>About</a>
+        <a href="{{ site.github }}">GitHub</a>
+        <a href="/feed.xml">RSS</a>
       </div>
-    </div>
-  </nav>
+    </aside>
 
-  <div id="main-content">
-    {{ content | safe }}
+    <div class="workspace">
+      <header class="topbar">
+        <a class="mobile-identity" href="/" aria-label="KANIZ.DEV overview">KANIZ<span class="amber">.</span>DEV</a>
+        <p class="breadcrumb"><span>KANIZ.DEV</span><span aria-hidden="true">/</span><strong>{{ viewLabel or title | escape }}</strong></p>
+        <button class="search-open enhancement" type="button" aria-haspopup="dialog">{{ icon('search') }}<span>Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+      </header>
+      <main class="main-content" id="main-content" tabindex="-1">
+        {{ content | safe }}
+      </main>
+      <footer class="mobile-footer"><a href="/about/">About</a><a href="{{ site.github }}">GitHub</a><a href="/feed.xml">RSS</a></footer>
+    </div>
   </div>
-
-  <footer class="footer">
-    <div class="footer__inner">
-      <p>&copy; {{ year }} Kaniz.Dev</p>
-      <div class="footer__links">
-        <a href="/blog/">Essays</a>
-        <a href="/about/">About</a>
-        <a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a>
-        <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+    <div class="search-inner">
+      <div class="search-heading"><h2 id="search-title">Search KANIZ.DEV</h2><button class="utility-button search-close" type="button">Close</button></div>
+      <label class="search-field">
+        {{ icon('search') }}<span class="sr-only">Search field notes and work</span>
+        <input type="search" id="search-query" autocomplete="off" placeholder="Try releases, leadership, or fintech">
+      </label>
+      <p class="sr-only" id="search-status" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
     </div>
-  </footer>
-
-  <script src="/js/main.js"></script>
-  <script src="/js/scroll.js"></script>
+  </dialog>
+  <p class="sr-only" id="announcement" role="status"></p>
 </body>
 </html>

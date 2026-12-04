@@ -1,0 +1,18 @@
+---
+permalink: /search-index.json
+eleventyExcludeFromCollections: true
+---
+[
+  {"title":"Overview","category":"View","url":"/","text":"Bangkok After Hours"},
+  {"title":"Field notes","category":"View","url":"/blog/","text":"Essays and writing"},
+  {"title":"Work index","category":"View","url":"/work/","text":"Engineering tracks"},
+  {"title":"After hours","category":"View","url":"/after-hours/","text":"Bangkok photography Japanese Japan games"},
+  {"title":"Reading list","category":"View","url":"/reading-list/","text":"Saved bookmarks"},
+  {"title":"About Kaniz","category":"View","url":"/about/","text":"Ping-Hsien Lin Taiwan Bangkok"}
+  {% for track in tracks %}
+  ,{"title":{{ track.title | dump | safe }},"category":{{ track.label | dump | safe }},"url":"/work/{{ track.id }}/","text":{{ track.summary | dump | safe }}}
+  {% endfor %}
+  {% for post in collections.posts %}
+  ,{"title":{{ post.data.title | dump | safe }},"category":{{ post.data.category | dump | safe }},"url":{{ post.url | dump | safe }},"text":{{ (post.data.excerpt + " " + (post.templateContent | striptags)) | dump | safe }}}
+  {% endfor %}
+]

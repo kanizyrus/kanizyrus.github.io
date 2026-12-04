@@ -9,9 +9,9 @@ Essays on AI, engineering leadership, fintech, game systems, and the craft of bu
 ## Stack
 
 - [Eleventy 3](https://www.11ty.dev/) — static site generator
-- Editorial typography: Newsreader (serif), Inter (sans), JetBrains Mono (code)
-- Warm off-white palette with amber accent
-- Zero client-side frameworks — vanilla CSS + minimal JS
+- Bangkok After Hours: graphite canvas, amber highlights, teal wayfinding, generated Bangkok illustrations
+- Space Grotesk for headings, Inter for body copy, and JetBrains Mono for metadata
+- Progressively enhanced static pages: no client framework, account, or backend
 
 ## Development
 
@@ -56,8 +56,8 @@ src/
 │   ├── pymlo-trust.md
 │   ├── ai-tools-reality.md
 │   └── ci-pipeline-story.md
-├── css/                   # Design system (8 files)
-├── js/                    # Nav toggle + scroll reveal
+├── css/                   # After Hours stylesheet and legacy assets
+├── js/                    # Site search, topic filters, reading preferences
 ├── assets/                # Favicon, OG image
 ├── index.njk              # Homepage
 ├── about.njk              # About

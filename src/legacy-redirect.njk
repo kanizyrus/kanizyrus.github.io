@@ -1,0 +1,20 @@
+---
+pagination:
+  data: legacyRoutes
+  size: 1
+  alias: route
+permalink: "{{ route.path }}"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ site.url }}{{ route.target }}">
+  <meta http-equiv="refresh" content="0; url={{ route.target }}">
+  <title>{{ route.name }} · Kaniz.Dev</title>
+</head>
+<body><p>This page has moved to <a href="{{ route.target }}">{{ route.name }}</a>.</p></body>
+</html>

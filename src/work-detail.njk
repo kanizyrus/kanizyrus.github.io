@@ -1,0 +1,27 @@
+---
+layout: base.njk
+navActive: work
+viewLabel: Work index
+title: Work index
+pagination:
+  data: tracks
+  size: 1
+  alias: track
+permalink: "/work/{{ track.id }}/"
+eleventyComputed:
+  title: "{{ track.title }}"
+  description: "{{ track.summary }}"
+---
+{% from "ui.njk" import heading, notes, icon %}
+<div class="project-layout">
+  <a class="back-link" href="/work/">{{ icon('back') }} Work index</a>
+  {{ heading(track.label, track.title, track.summary) }}
+  <div class="project-detail line-{{ track.tone }}">
+    <p>{{ track.detail }}</p>
+    <a class="inline-link" href="{{ site.github }}">Find me on GitHub</a>
+  </div>
+  <section class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related field notes</h2>
+    {{ notes(collections.posts | relatedNotes(track.related)) }}
+  </section>
+</div>

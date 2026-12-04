@@ -33,6 +33,10 @@ export default function(eleventyConfig) {
     });
   });
 
+  eleventyConfig.addFilter("recentAfterFeatured", (posts) => posts.slice(1, 4));
+  eleventyConfig.addFilter("noteCategories", (posts) => [...new Set(posts.map(post => post.data.category).filter(Boolean))].sort());
+  eleventyConfig.addFilter("relatedNotes", (posts, urls) => posts.filter(post => urls.includes(post.url)));
+
   // Date formatting filter
   eleventyConfig.addFilter("formatDate", function(date) {
     const d = new Date(date);

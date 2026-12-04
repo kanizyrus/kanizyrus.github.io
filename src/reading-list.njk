@@ -1,0 +1,16 @@
+---
+layout: base.njk
+title: Reading list
+navActive: saved
+permalink: /reading-list/
+noindex: true
+---
+{% from "ui.njk" import heading, notes, icon %}
+{{ heading('Bookmarks', 'Reading list', 'Your saved field notes stay in this browser.') }}
+<div class="list-panel" data-saved-list hidden>{{ notes(collections.posts, 'saved') }}</div>
+<div class="empty-state" data-saved-empty>
+  {{ icon('saved') }}<h2>No saved notes yet</h2>
+  <p>Open a field note and select Save note to add it here.</p>
+  <noscript><p>Turn on JavaScript to view notes saved in this browser.</p></noscript>
+  <a class="primary-button" href="/blog/">Browse field notes</a>
+</div>
