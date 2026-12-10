@@ -1,4 +1,17 @@
 [
-  {"path":"/blog.html","target":"/blog/","name":"Field notes"},
-  {"path":"/about.html","target":"/about/","name":"About Kaniz"}
+  {
+    "path": "/blog.html",
+    "target": "/blog/",
+    "name": "Field notes"
+  },
+  {
+    "path": "/about.html",
+    "target": "/about/",
+    "name": "About Kaniz"
+  },
+  {
+    "path": "/after-hours/index.html",
+    "target": "/about/#after-work",
+    "name": "Outside work"
+  }
 ]
