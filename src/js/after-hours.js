@@ -45,7 +45,7 @@
     savedEmpty.hidden = count > 0;
   }
   const appearances = Array.from(document.querySelectorAll('[data-appearance]'));
-  const article = document.querySelector('.article-surface');
+  const article = document.querySelector('[data-essay-reader]');
   const applyAppearance = () => {
     if (!article) return;
     const value = read(themeKey, 'paper') === 'night' ? 'night' : 'paper';

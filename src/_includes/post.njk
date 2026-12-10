@@ -15,7 +15,7 @@ viewLabel: Field notes
       <button class="utility-button bookmark-button" type="button" data-save="{{ page.url | escape }}" aria-pressed="false">{{ icon('saved') }}<span>Save note</span></button>
     </div>
   </div>
-  <article class="article-surface">
+  <article class="article-surface" data-essay-reader>
     <p class="section-label">{{ category | escape }} <span aria-hidden="true">/</span> {{ readTime | escape }} <span aria-hidden="true">/</span> <time datetime="{{ date | isoDate }}">{{ date | formatDate }}</time></p>
     <span class="spot spot-reading" aria-hidden="true"></span><h1>{{ title | escape }}</h1>
     <p class="article-intro">{{ excerpt | escape }}</p>
