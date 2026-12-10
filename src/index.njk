@@ -1,43 +1,27 @@
 ---
 layout: base.njk
 title: Kaniz.Dev
-viewLabel: Overview
 navActive: overview
 ---
-{% from "ui.njk" import icon, notes, workLines %}
+{% from "ui.njk" import notes, workLines %}
 {% set featured = collections.posts[0] %}
-<div class="dashboard">
-  <section class="intro-panel" aria-labelledby="view-title">
-    <p class="section-label"><span class="location-line" aria-hidden="true"></span>Taipei to Bangkok</p>
-    <h1 id="view-title">Human clarity for<br class="wide-only"> complex <span>systems.</span></h1>
-    <p class="intro-summary">I’m Ping-Hsien Lin, or Kaniz. I lead engineering teams in Bangkok and write about what happens when AI meets a real release deadline.</p>
-    <a class="primary-button" href="/blog/">Explore the field notes</a>
-  </section>
-  <a class="city-panel" href="/after-hours/">
-    <img src="/assets/after-hours/skytrain-after-dark.webp" width="1774" height="887" alt="" fetchpriority="high">
-    <span class="city-content">
-      <span class="section-label">Bangkok, Thailand</span>
-      <strong>After hours<span class="amber">.</span></strong>
-      <span>Photography, Japanese, and games</span>
-    </span>
-    <span class="city-action">{{ icon('chevron') }}</span>
-    <span class="image-credit">AI-generated illustration</span>
-  </a>
-  <section class="dashboard-notes" aria-labelledby="dashboard-notes">
-    <div class="panel-heading"><h2 id="dashboard-notes">Field notes</h2><a class="inline-link" href="/blog/">All notes</a></div>
-    {% if featured %}
-    <a class="featured-note" href="{{ featured.url | escape }}">
-      <span class="section-label">{{ featured.data.category | escape }} <span aria-hidden="true">/</span> {{ featured.data.readTime | escape }}</span>
-      <strong>{{ featured.data.title | escape }}</strong>
-      <span class="feature-summary">{{ featured.data.excerpt | escape }}</span>
-      <span class="featured-action">{{ icon('chevron') }}</span>
-    </a>
-    {{ notes(collections.posts | recentAfterFeatured) }}
-    {% endif %}
-  </section>
-  <section class="dashboard-work" aria-labelledby="dashboard-work">
-    <div class="panel-heading"><h2 id="dashboard-work">Work index</h2><a class="inline-link" href="/work/">All work</a></div>
-    {{ workLines(tracks) }}
-    <div class="about-callout"><p class="section-label">Behind the notes</p><a class="inline-link" href="/about/">About Kaniz</a></div>
-  </section>
+<section class="front-page">
+  <div>
+    <p class="kicker">Ping-Hsien Lin’s notebook</p>
+    <h1>Software, people,<br>and the work between.</h1>
+    <p>I’m Ping. I build software, lead engineering teams, and write about what happens between a promising idea and a real release.</p>
+    <a class="inline-link" href="/about/">Meet me and Bangbong →</a>
+  </div>
+  {% if featured %}
+  <article class="lead-story">
+    <p class="kicker">Featured essay</p>
+    <h2><a href="{{ featured.url }}">{{ featured.data.title | escape }}</a></h2>
+    <p>{{ featured.data.excerpt | escape }}</p>
+    <a class="inline-link" href="{{ featured.url }}">Read the essay →</a>
+  </article>
+  {% endif %}
+</section>
+<div class="notebook-columns">
+  <section><div class="panel-heading"><h2>More writing</h2><a href="/blog/">All essays</a></div>{{ notes(collections.posts | recentAfterFeatured) }}</section>
+  <section><div class="panel-heading"><h2>Projects</h2><a href="/work/">Explore projects</a></div>{{ workLines(tracks) }}</section>
 </div>
