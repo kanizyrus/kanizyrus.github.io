@@ -5,5 +5,8 @@ navActive: work
 permalink: /work/
 ---
 {% from "ui.njk" import heading, workLines %}
-{{ heading('Engineering', 'Projects', 'Three lines through my engineering work, from teams and tools to the systems people need to trust.') }}
+<div class="section-spread">
+  {{ heading('Engineering', 'Projects', 'Three lines through my engineering work, from teams and tools to the systems people need to trust.') }}
+  <span class="spot spot-building" aria-hidden="true"></span>
+</div>
 {{ workLines(tracks, true) }}

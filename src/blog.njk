@@ -6,7 +6,10 @@ description: "Essays by Ping-Hsien Lin on software, AI, engineering leadership a
 permalink: /blog/
 ---
 {% from "ui.njk" import heading, notes %}
-{{ heading('Writing', 'Field notes', 'Essays on building software, leading people, and figuring out what actually works.') }}
+<div class="section-spread">
+  {{ heading('Writing', 'Field notes', 'Essays on building software, leading people, and figuring out what actually works.') }}
+  <span class="spot spot-reading" aria-hidden="true"></span>
+</div>
 <div class="filters enhancement" aria-label="Filter notes" role="group" data-filters>
   <button type="button" class="filter" data-filter="" aria-pressed="true">All topics</button>
   {% for category in collections.posts | noteCategories %}
