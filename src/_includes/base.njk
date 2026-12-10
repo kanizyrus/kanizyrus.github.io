@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{{ (description or excerpt or site.description) | escape }}">
-  <meta name="theme-color" content="#101418">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#fff5e7">
+  <meta name="color-scheme" content="light">
   {% if noindex %}<meta name="robots" content="noindex">{% endif %}
   <title>{{ title | escape }}{% if title != site.title %} — {{ site.title }}{% endif %}</title>
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
@@ -28,47 +28,27 @@
   <!-- RSS -->
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
 
-  <link rel="icon" href="/assets/after-hours/favicon.png" type="image/png">
+  <link rel="icon" href="/assets/bangbong.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/after-hours.css">
+  <link rel="stylesheet" href="/css/editorial.css">
   <script src="/js/after-hours.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="identity" href="/" aria-label="KANIZ.DEV overview">
-        <img src="/assets/after-hours/favicon.png" width="44" height="44" alt="">
-        <span><strong>KANIZ<span class="amber">.</span>DEV</strong><small>Bangkok After Hours</small></span>
-      </a>
-      <nav class="navigation" aria-label="Main navigation">
-        <a href="/"{% if navActive == 'overview' %} aria-current="page"{% endif %}>{{ icon('overview') }}<span>Overview</span></a>
-        <a href="/blog/"{% if navActive == 'essays' %} aria-current="{% if page.url == '/blog/' %}page{% else %}location{% endif %}"{% endif %}>{{ icon('notes') }}<span>Field notes</span></a>
-        <a href="/work/"{% if navActive == 'work' %} aria-current="{% if page.url == '/work/' %}page{% else %}location{% endif %}"{% endif %}>{{ icon('work') }}<span>Work</span></a>
-        <a href="/after-hours/"{% if navActive == 'after-hours' %} aria-current="page"{% endif %}>{{ icon('after-hours') }}<span>After hours</span></a>
-        <a href="/reading-list/"{% if navActive == 'saved' %} aria-current="page"{% endif %}>{{ icon('saved') }}<span>Saved</span></a>
-      </nav>
-      <div class="sidebar-footer">
-        <p>Ping-Hsien Lin</p>
-        <a href="/about/"{% if navActive == 'about' %} aria-current="page"{% endif %}>About</a>
-        <a href="{{ site.github }}">GitHub</a>
-        <a href="/feed.xml">RSS</a>
-      </div>
-    </aside>
-
-    <div class="workspace">
-      <header class="topbar">
-        <a class="mobile-identity" href="/" aria-label="KANIZ.DEV overview">KANIZ<span class="amber">.</span>DEV</a>
-        <p class="breadcrumb"><span>KANIZ.DEV</span><span aria-hidden="true">/</span><strong>{{ viewLabel or title | escape }}</strong></p>
-        <button class="search-open enhancement" type="button" aria-haspopup="dialog">{{ icon('search') }}<span>Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
-      </header>
-      <main class="main-content" id="main-content" tabindex="-1">
+  <div class="paper-shell">
+<header class="masthead"><a class="wordmark" href="/" aria-label="Kaniz home"><img src="/assets/bangbong.svg" width="40" height="40" alt=""><strong>kaniz<span>.</span></strong></a>
+<nav aria-label="Main navigation"><a href="/blog/"{% if navActive == 'essays' %} aria-current="location"{% endif %}>Writing</a>
+<a href="/work/"{% if navActive == 'work' %} aria-current="location"{% endif %}>Projects</a>
+<a href="/about/"{% if navActive == 'about' %} aria-current="page"{% endif %}>About</a></nav>
+<button class="search-open enhancement" type="button" aria-label="Search" aria-haspopup="dialog">{{ icon('search') }}</button></header>
+<main class="main-content" id="main-content" tabindex="-1">
         {{ content | safe }}
       </main>
-      <footer class="mobile-footer"><a href="/about/">About</a><a href="{{ site.github }}">GitHub</a><a href="/feed.xml">RSS</a></footer>
-    </div>
+      <footer class="signature"><img src="/assets/bangbong.svg" width="40" height="40" alt=""><em>Made with care. Supervised by Bangbong.</em>
+<nav aria-label="More links"><a href="/after-hours/">After hours</a><a href="/reading-list/">Saved</a><a href="{{ site.github }}">GitHub</a><a href="/feed.xml">RSS</a></nav></footer>
   </div>
   <dialog class="search-dialog" aria-labelledby="search-title">
     <div class="search-inner">
