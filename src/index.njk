@@ -12,15 +12,16 @@ navActive: overview
     <p>I’m Ping. I build software, lead engineering teams, and write about what happens between a promising idea and a real release.</p>
     <a class="inline-link" href="/about/">Meet me and Bangbong →</a>
   </div>
+  <figure class="cover-art"><img src="/assets/ping-bangbong.png" width="1448" height="1086" alt="Ping and Bangbong at their desk"></figure>
+</section>
   {% if featured %}
-  <article class="lead-story">
+  <article class="lead-story illustrated-lead"><span class="spot spot-reading" aria-hidden="true"></span><div>
     <p class="kicker">Featured essay</p>
     <h2><a href="{{ featured.url }}">{{ featured.data.title | escape }}</a></h2>
     <p>{{ featured.data.excerpt | escape }}</p>
     <a class="inline-link" href="{{ featured.url }}">Read the essay →</a>
-  </article>
+  </div></article>
   {% endif %}
-</section>
 <div class="notebook-columns">
   <section><div class="panel-heading"><h2>More writing</h2><a href="/blog/">All essays</a></div>{{ notes(collections.posts | recentAfterFeatured) }}</section>
   <section><div class="panel-heading"><h2>Projects</h2><a href="/work/">Explore projects</a></div>{{ workLines(tracks) }}</section>
