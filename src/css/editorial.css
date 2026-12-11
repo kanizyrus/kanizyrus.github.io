@@ -27,7 +27,7 @@
 .portrait .kicker { font: bold .8rem var(--body); letter-spacing: .18em; text-transform: uppercase; color: #784976; }
 .portrait em, .portrait figcaption { font: italic 1.1rem/1.5 var(--display); }
 .portrait figure { margin: 0; }
-.portrait img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.portrait img { width: 100%; height: auto; }
 .portrait figcaption { text-align: right; color: #704666; }
 .values { display: grid; grid-template-columns: repeat(3,1fr); border-block: 1px solid var(--divider); padding: 1.75rem 0; margin-top: 2rem; }
 .values div { padding: 0 1.5rem; border-inline-start: 1px solid var(--divider); }
@@ -120,14 +120,14 @@
   aspect-ratio: 1;
   background: url("/assets/bangbong-studies.png") no-repeat;
   background-size: 200% 200%;
-  mix-blend-mode: multiply;
+ 
 }
 .spot-building { background-position: right top; }
 .spot-camera { background-position: left bottom; }
 .spot-sleeping { background-position: right bottom; }
 .paper-shell { max-width: 80rem; }
 .cover-art { margin: 0; min-width: 0; }
-.cover-art img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.cover-art img { width: 100%; height: auto; }
 .front-page, .portrait, .section-spread {
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   gap: clamp(1.25rem, 4vw, 4rem);
@@ -172,4 +172,12 @@
   .illustrated-lead { grid-template-columns: minmax(3rem, 18%) 1fr; gap: .7rem; }
   .chapter-map ol { grid-template-columns: 1fr 1fr; gap: 1rem; }
   .values > div { display: flow-root; }
+}
+
+/* Fade the painted paper at the crop boundary into the page on all four sides. */
+.portrait img, .cover-art img, .spot {
+  mask-image:
+    linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+    linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+  mask-composite: intersect;
 }
