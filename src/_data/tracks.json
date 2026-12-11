@@ -1,20 +1,45 @@
 [
   {
-    "id": "ai-delivery", "tone": "amber", "label": "AI and software", "title": "AI in real engineering teams",
+    "id": "ai-delivery",
+    "tone": "amber",
+    "label": "AI and software",
+    "title": "AI in real engineering teams",
     "summary": "What happens when coding assistants meet everyday engineering work.",
     "detail": "The interesting part is not getting an assistant to produce code. It is working out where it helps a team make better decisions, where it adds review work, and how to tell the difference.",
-    "related": ["/essays/ai-tools-reality/", "/essays/ci-pipeline-story/"]
+    "related": [
+      "/essays/the-second-run/",
+      "/essays/ai-tools-reality/",
+      "/essays/ci-pipeline-story/"
+    ],
+    "contribution": "As an AI Ambassador, I help engineers decide where assistants belong in their daily work. A change still has to pass review, fit the release process, and leave somebody able to explain it afterward.",
+    "reflection": "I’m interested in the cost of the whole change, including the time a reviewer spends reconstructing why the assistant made a decision."
   },
   {
-    "id": "engineering-leadership", "tone": "teal", "label": "Engineering leadership", "title": "Teams and release systems",
+    "id": "engineering-leadership",
+    "tone": "teal",
+    "label": "Engineering leadership",
+    "title": "Teams and release systems",
     "summary": "Lessons from leading engineers and making releases less painful.",
     "detail": "I came to leadership from writing code. I write about the things that were harder to learn: when to step back, how to make constraints visible, and why fixing the pipeline sometimes matters more than adding another tool.",
-    "related": ["/essays/leadership-mistake/", "/essays/ci-pipeline-story/"]
+    "related": [
+      "/essays/where-a-release-waits/",
+      "/essays/leadership-mistake/",
+      "/essays/ci-pipeline-story/"
+    ],
+    "contribution": "I lead a full-stack chapter while still writing code and managing releases. That gives me two ways to see the same delay. A developer sees a finished change waiting. A release manager sees the unresolved question holding it there.",
+    "reflection": "When I review a release, I want to distinguish time spent making a decision from time spent finding the person who can make it."
   },
   {
-    "id": "fintech", "tone": "indigo", "label": "Fintech", "title": "Trust as a design constraint",
+    "id": "fintech",
+    "tone": "indigo",
+    "label": "Fintech",
+    "title": "Trust as a design constraint",
     "summary": "What building Pymlo taught me about software that handles other people’s money.",
     "detail": "Pymlo changed how I think about getting the basics right. In regulated software, the person who has to trust a system and the person who builds it are often staring at entirely different risks.",
-    "related": ["/essays/pymlo-trust/"]
+    "related": [
+      "/essays/pymlo-trust/"
+    ],
+    "contribution": "Before leading an engineering chapter, I helped build Pymlo, a cloud accounting platform for small businesses. My earlier ERP work had shown me how much effort it took an owner to understand their own numbers.",
+    "reflection": "It changed the questions I bring to design reviews. If an owner doubts a balance, can they follow it back to the entries that produced it?"
   }
 ]

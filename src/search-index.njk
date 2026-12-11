@@ -3,12 +3,11 @@ permalink: /search-index.json
 eleventyExcludeFromCollections: true
 ---
 [
-  {"title":"Overview","category":"View","url":"/","text":"Bangkok After Hours"},
+  {"title":"Overview","category":"View","url":"/","text":"Ping and Bangbong, engineering essays and projects"},
   {"title":"Field notes","category":"View","url":"/blog/","text":"Essays and writing"},
-  {"title":"Work index","category":"View","url":"/work/","text":"Engineering tracks"},
-  {"title":"After hours","category":"View","url":"/after-hours/","text":"Bangkok photography Japanese Japan games"},
+  {"title":"Projects","category":"View","url":"/work/","text":"Engineering tracks"},
   {"title":"Reading list","category":"View","url":"/reading-list/","text":"Saved bookmarks"},
-  {"title":"About Kaniz","category":"View","url":"/about/","text":"Ping-Hsien Lin Taiwan Bangkok"}
+  {"title":"About Kaniz","category":"View","url":"/about/","text":"Ping-Hsien Lin Bangbong Taiwan Bangkok photography Japanese games"}
   {% for track in tracks %}
   ,{"title":{{ track.title | dump | safe }},"category":{{ track.label | dump | safe }},"url":"/work/{{ track.id }}/","text":{{ track.summary | dump | safe }}}
   {% endfor %}
