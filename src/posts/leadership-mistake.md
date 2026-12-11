@@ -18,7 +18,7 @@ The code got fixed. The architecture got designed. And slowly, without anyone no
 
 ## The Breaking Point
 
-The breaking point came during a week I was sick. Nothing dramatic — just a bad flu that kept me away from my laptop for five days. When I came back, I found three pull requests that had been waiting for my review, two architectural decisions that were "on hold until Ping is back," and a bug that a junior developer had actually fixed on day one but hadn't merged because they wanted my approval first.
+The breaking point came during a week I was sick. Nothing dramatic — just a bad flu that kept me away from my laptop for five days. When I came back, I found three pull requests that had been waiting for my review, two architectural decisions that were "on hold until Kaniz is back," and a bug that a junior developer had actually fixed on day one but hadn't merged because they wanted my approval first.
 
 I had become a bottleneck. Worse, I had taught my team to be dependent on me.
 

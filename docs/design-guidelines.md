@@ -15,13 +15,13 @@ Use warm ivory paper (#fff5e7), espresso ink (#302320), plum links and labels, a
 
 The crowned kaniz. wordmark links home. The primary destinations are Writing, Projects and About. Essays and saved reading belong to Writing; project details belong to Projects. Keep the shared masthead, focus indicators and footer across these routes. Night appearance is an essay-reader preference. About stays on ivory.
 
-Use the approved Ping and Bangbong portrait across screen sizes. Bangbong reading, tinkering or sleeping can identify a section. Commission an illustration when it helps tell a particular story. Keep titles, captions, controls and diagram labels as selectable HTML. Decorative art gets empty alternative text or is hidden from assistive technology. Give an informative illustration a description that conveys its point.
+Use the approved Kaniz and Bangbong portrait across screen sizes. Bangbong reading, tinkering or sleeping can identify a section. Commission an illustration when it helps tell a particular story. Keep titles, captions, controls and diagram labels as selectable HTML. Decorative art gets empty alternative text or is hidden from assistive technology. Give an informative illustration a description that conveys its point.
 
 ## Page patterns
 
 | Page | Content and layout |
 | --- | --- |
-| Home | Introduce Ping beside the portrait. Follow with a featured essay linked to its full text, then more writing and projects. Use real collection metadata. |
+| Home | Introduce Kaniz beside the portrait. Follow with a featured essay linked to its full text, then more writing and projects. Use real collection metadata. |
 | Writing and saved reading | Use ruled essay rows with title, excerpt and reading metadata. Keep filters on Writing and show only the visitor’s bookmarks in saved reading. Give an empty list a route back to Writing. |
 | Essay | Render the entire Markdown body, including lists, code, links and quotations. Put save and appearance controls near the title. Keep art outside the reading column when space allows. |
 | Projects and project detail | Use the project data for the index and detail pages. Give the summary, contribution, reflection and related essays room to vary in length. Avoid inventing outcomes to fill a diagram. |
