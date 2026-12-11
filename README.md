@@ -1,6 +1,6 @@
 # Kaniz.Dev
 
-Personal publication by Ping-Hsien Lin (Kaniz).
+Personal publication by Kaniz.
 
 Essays on AI, engineering leadership, fintech, game systems, and the craft of building things that matter.
 

@@ -13,10 +13,10 @@ export default function(eleventyConfig) {
     metadata: {
       language: "en",
       title: "Kaniz.Dev",
-      subtitle: "Ping-Hsien Lin. Writing about building software, leading people, and figuring things out.",
+      subtitle: "Kaniz. Writing about building software, leading people, and figuring things out.",
       base: "https://kanizyrus.github.io/",
       author: {
-        name: "Ping-Hsien Lin",
+        name: "Kaniz",
       }
     }
   });

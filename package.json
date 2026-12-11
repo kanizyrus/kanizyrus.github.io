@@ -1,7 +1,7 @@
 {
   "name": "lucid-hypatia",
   "version": "1.0.0",
-  "description": "Personal publication and digital garden by Ping-Hsien Lin (Kaniz).",
+  "description": "Personal publication and digital garden by Kaniz.",
   "type": "module",
   "scripts": {
     "dev": "eleventy --serve",
