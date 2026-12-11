@@ -1,3 +1,5 @@
+> Archived design reference. For current site work, follow the [Kaniz.Dev design guidelines](design-guidelines.md).
+
 # Bangkok After Hours: frontend redesign
 
 The public site uses the fourth version of the Bangkok After Hours prototype as its visual reference: a transit-inspired sidebar, mobile tabs, a Bangkok image panel, an amber feature card, and a color-coded work index. It remains a static publication, rather than a JavaScript-only app.
