@@ -4,17 +4,15 @@ title: Field Notes
 navActive: essays
 description: "Essays by Kaniz on software, AI, engineering leadership and fintech."
 permalink: /blog/
+bodyClass: collection
 ---
-{% from "ui.njk" import heading, notes %}
-<div class="section-spread">
-  {{ heading('Writing', 'Field notes', 'Field notes from both sides of a release — writing the change, helping a team ship it, and living with what happens next.') }}
-  <span class="spot spot-reading" aria-hidden="true"></span>
-</div>
-<p><a class="inline-link" href="/reading-list/">Your saved essays →</a></p>
-<div class="filters enhancement" aria-label="Filter notes" role="group" data-filters>
-  <button type="button" class="filter" data-filter="" aria-pressed="true">All topics</button>
+{% from "ui.njk" import intro, notes, icon %}
+{{ intro('Writing', 'Field notes from both sides of a release — writing the change, helping a team ship it, and living with what happens next.', 'cat-0.webp') }}
+<div class="filters enhancement" role="group" aria-label="Filter by topic">
+  <button data-filter="" aria-pressed="true">All topics</button>
   {% for category in collections.posts | noteCategories %}
-  <button type="button" class="filter" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>
+    <button data-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>
   {% endfor %}
+  <a class="link" href="/reading-list/">{{ icon('bookmark') }}Saved essays</a>
 </div>
-<div class="list-panel" data-note-index>{{ notes(collections.posts) }}</div>
+<div data-note-index>{{ notes(collections.posts) }}</div>

@@ -11,7 +11,7 @@ Start a redesign with the writing already occupying the page. The repository sup
 
 ## The shared visual language
 
-Use warm ivory paper (#fff5e7), espresso ink (#302320), plum links and labels, amber active-navigation underlines, and fine rules between sections. Use the shared stylesheet for palette and spacing. Set display headings and long-form prose in the editorial serif; use sans-serif for navigation, controls and metadata. Give long paragraphs a reading measure of roughly 60–70 characters. A headline may span a wider grid than its body.
+Use warm ivory paper (#fff7eb), espresso ink (#321d1b), plum links and labels, amber active-navigation underlines, and fine rules between sections. Use the shared stylesheet for palette and spacing. Set display headings and long-form prose in the editorial serif; use sans-serif for navigation, controls and metadata. Give long paragraphs a reading measure of roughly 60–70 characters. A headline may span a wider grid than its body.
 
 The crowned kaniz. wordmark links home. The primary destinations are Writing, Projects and About. Essays and saved reading belong to Writing; project details belong to Projects. Keep the shared masthead, focus indicators and footer across these routes. Night appearance is an essay-reader preference. About stays on ivory.
 
@@ -21,8 +21,8 @@ Use the approved Kaniz and Bangbong portrait across screen sizes. Bangbong readi
 
 | Page | Content and layout |
 | --- | --- |
-| Home | Introduce Kaniz beside the portrait. Follow with a featured essay linked to its full text, then more writing and projects. Use real collection metadata. |
-| Writing and saved reading | Use ruled essay rows with title, excerpt and reading metadata. Keep filters on Writing and show only the visitor’s bookmarks in saved reading. Give an empty list a route back to Writing. |
+| Home | Introduce Kaniz beside the portrait. Follow with the three latest essays, selected projects and a personal introduction. Use real collection metadata. |
+| Writing and saved reading | Use illustrated essay cards with title, excerpt and reading metadata. Keep filters on Writing and show only the visitor’s bookmarks in saved reading. Give an empty list a route back to Writing. |
 | Essay | Render the entire Markdown body, including lists, code, links and quotations. Put save and appearance controls near the title. Keep art outside the reading column when space allows. |
 | Projects and project detail | Use the project data for the index and detail pages. Give the summary, contribution, reflection and related essays room to vary in length. Avoid inventing outcomes to fill a diagram. |
 | About | Keep the whole biography open in document order. Use a chapter index and illustrations to help readers move through it. |

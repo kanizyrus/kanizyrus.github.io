@@ -10,58 +10,87 @@
   const write = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
   };
-  const stored = read(savedKey, []);
-  const saved = new Set(Array.isArray(stored) ? stored.filter(value => typeof value === 'string') : []);
   const savedPanel = document.querySelector('[data-saved-list]');
   const savedEmpty = document.querySelector('[data-saved-empty]');
-  const bookmark = document.querySelector('[data-save]');
-  if (bookmark) {
-    const id = bookmark.dataset.save;
-    const renderBookmark = () => {
-      const active = saved.has(id);
-      bookmark.setAttribute('aria-pressed', String(active));
-      bookmark.querySelector('span:last-child').textContent = active ? 'Saved' : 'Save note';
-    };
-    renderBookmark();
-    bookmark.addEventListener('click', () => {
-      const wasSaved = saved.has(id);
-      if (wasSaved) saved.delete(id); else saved.add(id);
-      if (!write(savedKey, [...saved])) {
-        if (wasSaved) saved.add(id); else saved.delete(id);
-        announce.textContent = 'This browser does not allow saving notes.';
-        return;
-      }
-      renderBookmark();
-      announce.textContent = wasSaved ? 'Removed from your reading list.' : 'Added to your reading list.';
-    });
+  const bookmarks = [...document.querySelectorAll('[data-save]')];
+  const noticeBox = document.querySelector('#notice');
+  let timer;
+  function toast(message) {
+    clearTimeout(timer);
+    noticeBox.textContent = message;
+    timer = setTimeout(() => { noticeBox.textContent = ''; }, 2200);
   }
-  if (savedPanel) {
-    let count = 0;
-    for (const row of savedPanel.querySelectorAll('[data-note]')) {
-      row.hidden = !saved.has(row.dataset.note);
-      if (!row.hidden) count++;
+
+  function syncBookmarks() {
+    const stored = read(savedKey, []);
+    const saved = new Set(Array.isArray(stored) ? stored : []);
+    document.querySelector('.saved-link').classList.toggle('has-saves', saved.size > 0);
+    for (const button of bookmarks) {
+      const active = saved.has(button.dataset.save);
+      button.setAttribute('aria-pressed', String(active));
+      button.querySelector('span').textContent = active ? 'Saved' : 'Save';
+      button.title = active ? 'Remove from saved essays' : 'Save essay';
+      button.setAttribute('aria-label', button.title + ' — ' + button.dataset.title);
     }
-    savedPanel.hidden = count === 0;
-    savedEmpty.hidden = count > 0;
+    if (savedPanel) {
+      for (const row of savedPanel.querySelectorAll('[data-note]')) row.hidden = !saved.has(row.dataset.note);
+      savedPanel.hidden = !savedPanel.querySelector('[data-note]:not([hidden])');
+      savedEmpty.hidden = !savedPanel.hidden;
+    }
+    return saved;
   }
-  const appearances = Array.from(document.querySelectorAll('[data-appearance]'));
-  const article = document.querySelector('[data-essay-reader]');
-  const applyAppearance = () => {
-    if (!article) return;
-    const value = read(themeKey, 'paper') === 'night' ? 'night' : 'paper';
-    renderAppearance(value);
-  };
-  function renderAppearance(value) {
-    article.dataset.readerAppearance = value;
-    for (const button of appearances) button.setAttribute('aria-pressed', String(button.dataset.appearance === value));
-  }
-  applyAppearance();
-  for (const button of appearances) {
+
+  for (const button of bookmarks) {
     button.addEventListener('click', () => {
-      renderAppearance(button.dataset.appearance);
-      write(themeKey, button.dataset.appearance);
+      const saved = syncBookmarks();
+      const id = button.dataset.save;
+      const removing = saved.delete(id);
+      if (!removing) saved.add(id);
+      if (!write(savedKey, [...saved])) return toast('This browser does not allow saving notes.');
+      syncBookmarks();
+      toast(removing ? 'Removed from your reading list.' : 'Added to your reading list.');
+      if (savedPanel) {
+        const next = savedPanel.querySelector('[data-note]:not([hidden]) [data-save]');
+        (next || savedEmpty.querySelector('a')).focus({ preventScroll: true });
+      }
     });
   }
+  const theme = document.querySelector('#theme');
+  function applyAppearance(night = read(themeKey, 'paper') === 'night') {
+    if (!theme) return;
+    document.body.classList.toggle('night', night);
+    theme.querySelector('span').textContent = night ? 'Day' : 'Night';
+    theme.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
+  }
+  theme?.addEventListener('click', () => {
+    const night = !document.body.classList.contains('night');
+    applyAppearance(night);
+    write(themeKey, night ? 'night' : 'paper');
+  });
+  function syncPreferences() {
+    syncBookmarks();
+    applyAppearance();
+  }
+  syncPreferences();
+  window.addEventListener('storage', syncPreferences);
+  window.addEventListener('pageshow', event => { if (event.persisted) syncPreferences(); });
+
+  const toggle = document.querySelector('#toggle');
+  const nav = document.querySelector('#navigation');
+  function openMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    if (open) nav.querySelector('a').focus();
+  }
+  toggle.addEventListener('click', () => openMenu(!nav.classList.contains('open')));
+  document.addEventListener('click', event => { if (!event.target.closest('header')) openMenu(false); });
+  document.addEventListener('focusin', event => { if (!event.target.closest('header')) openMenu(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      openMenu(false);
+      toggle.focus();
+    }
+  });
 
   const filters = [...document.querySelectorAll('[data-filter]')];
   const notes = [...document.querySelectorAll('[data-note-index] [data-note]')];
@@ -141,7 +170,7 @@
         link.href = entry.url;
         title.textContent = entry.title;
         category.textContent = entry.category;
-        link.append(title, category);
+        link.append(category, title);
         row.append(link);
         results.append(row);
       }
@@ -163,7 +192,11 @@
   trigger.addEventListener('click', openSearch);
   dialog.querySelector('.search-close').addEventListener('click', () => dialog.close());
   searchInput.addEventListener('input', renderSearch);
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
   dialog.addEventListener('close', () => {
     searchVersion++;
     if (restoreFocus instanceof HTMLElement) restoreFocus.focus();
@@ -184,10 +217,10 @@
     }
   });
   document.addEventListener('keydown', event => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if (dialog.open || event.target.matches('input, textarea, [contenteditable]')) return;
+    if (event.key === '/' || (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       openSearch();
     }
   });
-  if (/Mac|iPhone|iPad/.test(navigator.platform)) trigger.querySelector('kbd').textContent = '⌘ K';
 })();

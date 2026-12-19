@@ -3,10 +3,8 @@ layout: base.njk
 title: Projects
 navActive: work
 permalink: /work/
+bodyClass: collection
 ---
-{% from "ui.njk" import heading, workLines %}
-<div class="section-spread">
-  {{ heading('Engineering', 'Projects', 'Three lines through my engineering work, from teams and tools to the systems people need to trust.') }}
-  <span class="spot spot-building" aria-hidden="true"></span>
-</div>
-{{ workLines(tracks, true) }}
+{% from "ui.njk" import intro, workLines %}
+{{ intro('Projects', 'From accounting software for small businesses to tools for understanding legacy code.', 'cat-1.webp') }}
+{{ workLines(tracks) }}

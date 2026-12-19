@@ -4,16 +4,14 @@ title: Reading list
 navActive: essays
 permalink: /reading-list/
 noindex: true
+bodyClass: collection saved
 ---
-{% from "ui.njk" import heading, notes, icon %}
-<div class="section-spread">
-  {{ heading('Bookmarks', 'Reading list', 'Your saved field notes stay in this browser.') }}
-  <span class="spot spot-sleeping" aria-hidden="true"></span>
-</div>
-<div class="list-panel" data-saved-list hidden>{{ notes(collections.posts, 'saved') }}</div>
-<div class="empty-state" data-saved-empty>
-  {{ icon('saved') }}<h2>No saved notes yet</h2>
-  <p>Open a field note and select Save note to add it here.</p>
+{% from "ui.njk" import intro, notes %}
+{{ intro('Saved essays', 'Your reading list, saved in this browser.', 'cat-3.webp') }}
+<div class="empty" data-saved-empty>
+  <h2>No saved essays yet</h2>
+  <p>Use the bookmark on an essay to keep it here.</p>
   <noscript><p>Turn on JavaScript to view notes saved in this browser.</p></noscript>
-  <a class="primary-button" href="/blog/">Browse field notes</a>
+  <a class="btn primary" href="/blog/">Browse writing</a>
 </div>
+<div data-saved-list hidden>{{ notes(collections.posts) }}</div>

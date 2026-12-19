@@ -5,7 +5,8 @@ viewLabel: Not found
 permalink: 404.html
 eleventyExcludeFromCollections: true
 noindex: true
+bodyClass: collection
 ---
-{% from "ui.njk" import heading %}
-{{ heading('Page unavailable', 'Page not found', 'This page may have moved. Start at the overview or look for an essay in Field notes.') }}
-<a class="primary-button" href="/">Back to the notebook</a>
+{% from "ui.njk" import intro %}
+{{ intro('Page not found', 'This page may have moved. Start at the overview or look for an essay in Field notes.', 'cat-3.webp') }}
+<a class="link" href="/">Back to the notebook</a>

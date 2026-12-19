@@ -38,7 +38,17 @@ permalink: /essays/{{ page.fileSlug }}/
 Markdown content here.
 ```
 
-Push to `main` → builds and deploys automatically.
+Push to `main` to build with Eleventy and deploy to GitHub Pages. Posts appear in **Writing** at `/blog/`, the topic filters, full-text search, and the sitemap. The homepage shows the newest three posts. The Atom feed includes the newest twenty.
+
+### Optional cover art
+
+For `src/posts/my-essay.md`, add `src/assets/covers/my-essay.webp`. Alternatively, set `cover: /assets/covers/custom.webp` in the Markdown front matter. If the image is missing, the page uses the reading illustration. Keep the slug stable to preserve URLs and existing bookmarks.
+
+### Projects
+
+Edit `src/_data/tracks.json` to add projects. Set `featured` to true to show a project on the homepage. Use essay permalinks in `related`. Eleventy generates each `/work/<id>/` page, the project index, search entries, and sitemap links.
+
+Run `node --test tests/blog.test.mjs` after installing dependencies to check the blog with a temporary post. The test builds in an isolated directory.
 
 ## Structure
 
@@ -73,7 +83,7 @@ eleventy.config.js         # Eleventy config (ESM)
 - **SEO**: Open Graph, Twitter cards, canonical URLs, sitemap, robots.txt
 - **RSS**: Atom feed at `/feed.xml`
 - **Accessibility**: Skip-to-content, focus-visible, WCAG AA contrast, aria-expanded, prefers-reduced-motion
-- **Performance**: 0.35s build, zero client-side frameworks, 11 static HTML files
+- **Performance**: 0.35s build, zero client-side frameworks, static HTML pages
 
 ## Deployment
 
