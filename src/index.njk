@@ -3,26 +3,21 @@ layout: base.njk
 title: Kaniz.Dev
 navActive: overview
 ---
-{% from "ui.njk" import notes, workLines %}
-{% set featured = collections.posts[0] %}
-<section class="front-page">
-  <div>
-    <p class="kicker">Kaniz’s notebook</p>
-    <h1>Software, people,<br>and the work between.</h1>
-    <p>I’m Kaniz. I started out in embedded systems, built accounting software for small businesses, and now lead a full-stack engineering chapter. I still write code and look after releases. This is where I work through the questions that follow me home.</p>
-    <a class="inline-link" href="/about/">Meet me and Bangbong →</a>
-  </div>
-  <figure class="cover-art"><img src="/assets/ping-bangbong.png" width="1448" height="1086" alt="Kaniz and Bangbong at their desk"></figure>
+{% from "ui.njk" import icon, notes, workLines %}
+<section class="hero"><div class="hello">
+<h1>Hi, I’m <span>Kaniz<svg class="stroke" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffb443" d="M2 17Q106 -6 245 8Q251 10 241 11Q141 7 51 17Q165 8 258 16Q263 20 250 20Q163 13 16 23Q6 24 10 20Q-2 21 2 17Z"/></svg></span>.<svg class="rays" viewBox="0 0 50 48" fill="#ed9220" aria-hidden="true"><path d="M1 29 9 1Q13-2 18 3L5 31ZM13 34 37 10Q41 11 44 17L16 37ZM21 43 48 35Q51 38 49 43L21 47Z"/></svg></h1>
+<p>I lead engineering teams, build software, and write about AI, leadership, and what it takes to ship.</p>
+<div class="actions"><a class="btn primary" href="/blog/">{{ icon("book") }}Read my writing</a><a class="btn" href="/work/">{{ icon("folder") }}View projects</a></div></div>
+<div class="portrait"><img src="/assets/kaniz.webp" alt="Kaniz at his laptop with Bangbong in a gold crown and red cape on his shoulder." width="1448" height="1086" fetchpriority="high"></div></section>
+
+{% if collections.posts.length %}
+<section class="block">
+  <div class="heading"><h2>Latest writing</h2><a class="link" href="/blog/">View all writing</a></div>
+  {{ notes(collections.posts | latestNotes) }}
 </section>
-  {% if featured %}
-  <article class="lead-story illustrated-lead"><span class="spot spot-reading" aria-hidden="true"></span><div>
-    <p class="kicker">Featured essay</p>
-    <h2><a href="{{ featured.url }}">{{ featured.data.title | escape }}</a></h2>
-    <p>{{ featured.data.excerpt | escape }}</p>
-    <a class="inline-link" href="{{ featured.url }}">Read the essay →</a>
-  </div></article>
-  {% endif %}
-<div class="notebook-columns">
-  <section><div class="panel-heading"><h2>More writing</h2><a href="/blog/">All essays</a></div>{{ notes(collections.posts | recentAfterFeatured) }}</section>
-  <section><div class="panel-heading"><h2>Projects</h2><a href="/work/">Explore projects</a></div>{{ workLines(tracks) }}</section>
-</div>
+{% endif %}
+<section class="block">
+  <div class="heading"><h2>Selected projects</h2><a class="link" href="/work/">All projects</a></div>
+  {{ workLines(tracks, true) }}
+</section>
+<section class="closing"><img class="spot" width="627" height="627" src="/assets/cat-2.webp" alt=""><div><h2>Beyond the keyboard</h2><p>I’m learning Japanese, taking my camera out at dusk, and trying to find time for another round of Red Alert 2. Bangbong supervises.</p><a class="link" href="/about/">More about me</a></div></section>

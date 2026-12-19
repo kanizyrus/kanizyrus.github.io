@@ -1,5 +1,34 @@
 [
   {
+    "id": "codefacts",
+    "label": "Developer tools",
+    "title": "CodeFacts",
+    "summary": "How I turn a legacy codebase into an application runbook with a code graph and Claude Code.",
+    "detail": "Before changing a legacy application, I want to know which parts of the system I can explain from the code. I built CodeFacts to give an agent a place to start and an engineer a way to check its work.",
+    "contribution": "I built CodeFacts on Graphify. It extracts a first layer of facts, T0, and a graph of the codebase. Claude Code agents follow the graph and read the source to produce a second layer of findings, T1. I use those findings to put together a runbook for each application.",
+    "reflection": "The code can tell me that a branch exists. It can’t tell me whether a customer depends on it today. Before a rebuild, I want to take those questions back to the people who know the application.",
+    "related": [
+      "/essays/the-second-run/",
+      "/essays/ai-tools-reality/"
+    ],
+    "steps": [
+      [
+        "T0",
+        "Code graph"
+      ],
+      [
+        "T1",
+        "Agent findings"
+      ],
+      [
+        "Runbook",
+        "Application guide"
+      ]
+    ],
+    "art": "cat-1.webp",
+    "featured": true
+  },
+  {
     "id": "ai-delivery",
     "tone": "amber",
     "label": "AI and software",
@@ -12,7 +41,9 @@
       "/essays/ci-pipeline-story/"
     ],
     "contribution": "As an AI Ambassador, I help engineers decide where assistants belong in their daily work. A change still has to pass review, fit the release process, and leave somebody able to explain it afterward.",
-    "reflection": "I’m interested in the cost of the whole change, including the time a reviewer spends reconstructing why the assistant made a decision."
+    "reflection": "I’m interested in the cost of the whole change, including the time a reviewer spends reconstructing why the assistant made a decision.",
+    "art": "cat-0.webp",
+    "featured": false
   },
   {
     "id": "engineering-leadership",
@@ -27,7 +58,9 @@
       "/essays/ci-pipeline-story/"
     ],
     "contribution": "I lead a full-stack chapter while still writing code and managing releases. That gives me two ways to see the same delay. A developer sees a finished change waiting. A release manager sees the unresolved question holding it there.",
-    "reflection": "When I review a release, I want to distinguish time spent making a decision from time spent finding the person who can make it."
+    "reflection": "When I review a release, I want to distinguish time spent making a decision from time spent finding the person who can make it.",
+    "art": "cat-3.webp",
+    "featured": true
   },
   {
     "id": "fintech",
@@ -40,6 +73,8 @@
       "/essays/pymlo-trust/"
     ],
     "contribution": "Before leading an engineering chapter, I helped build Pymlo, a cloud accounting platform for small businesses. My earlier ERP work had shown me how much effort it took an owner to understand their own numbers.",
-    "reflection": "It changed the questions I bring to design reviews. If an owner doubts a balance, can they follow it back to the entries that produced it?"
+    "reflection": "It changed the questions I bring to design reviews. If an owner doubts a balance, can they follow it back to the entries that produced it?",
+    "art": "covers/pymlo-trust.webp",
+    "featured": true
   }
 ]

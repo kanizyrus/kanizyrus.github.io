@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{{ (description or excerpt or site.description) | escape }}">
-  <meta name="theme-color" content="#fff5e7">
+  <meta name="theme-color" content="#fff7eb">
   <meta name="color-scheme" content="light">
   {% if noindex %}<meta name="robots" content="noindex">{% endif %}
   <title>{{ title | escape }}{% if title != site.title %} — {{ site.title }}{% endif %}</title>
@@ -17,50 +17,58 @@
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:type" content="{% if readTime %}article{% else %}website{% endif %}">
-  <meta property="og:image" content="{{ site.url }}/assets/ping-bangbong.png">
+  <meta property="og:image" content="{{ site.url }}{% if readTime %}{{ page.fileSlug | coverImage(cover) | escape }}{% else %}/assets/ping-bangbong.png{% endif %}">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ title | escape }}">
   <meta name="twitter:description" content="{{ (description or excerpt or site.description) | escape }}">
-  <meta name="twitter:image" content="{{ site.url }}/assets/ping-bangbong.png">
+  <meta name="twitter:image" content="{{ site.url }}{% if readTime %}{{ page.fileSlug | coverImage(cover) | escape }}{% else %}/assets/ping-bangbong.png{% endif %}">
 
   <!-- RSS -->
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
 
   <link rel="icon" href="/assets/bangbong.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/after-hours.css">
+  <link rel="preload" as="font" href="/assets/Fraunces_700Bold.woff" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/css/editorial.css">
   <script src="/js/after-hours.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="paper-shell">
-<header class="masthead"><a class="wordmark" href="/" aria-label="Kaniz home"><img src="/assets/bangbong.svg" width="40" height="40" alt=""><strong>kaniz<span>.</span></strong></a>
-<nav aria-label="Main navigation"><a href="/blog/"{% if navActive == 'essays' %} aria-current="location"{% endif %}>Writing</a>
-<a href="/work/"{% if navActive == 'work' %} aria-current="location"{% endif %}>Projects</a>
-<a href="/about/"{% if navActive == 'about' %} aria-current="page"{% endif %}>About</a></nav>
-<button class="search-open enhancement" type="button" aria-label="Search" aria-haspopup="dialog">{{ icon('search') }}</button></header>
-<main class="main-content" id="main-content" tabindex="-1">
-        {{ content | safe }}
-      </main>
-      <footer class="signature"><img src="/assets/bangbong.svg" width="40" height="40" alt=""><em>Made with care. Supervised by Bangbong.</em>
-<nav aria-label="More links"><a href="/reading-list/">Saved</a><a href="{{ site.github }}">GitHub</a><a href="/feed.xml">RSS</a></nav></footer>
-  </div>
-  <dialog class="search-dialog" aria-labelledby="search-title">
-    <div class="search-inner">
-      <div class="search-heading"><h2 id="search-title">Search KANIZ.DEV</h2><button class="utility-button search-close" type="button">Close</button></div>
-      <label class="search-field">
-        {{ icon('search') }}<span class="sr-only">Search field notes and work</span>
-        <input type="search" id="search-query" autocomplete="off" placeholder="Try releases, leadership, or fintech">
-      </label>
-      <p class="sr-only" id="search-status" role="status"></p>
-      <ul class="search-results" id="search-results"></ul>
+<body class="{{ bodyClass }}">
+  <svg style="position:absolute" width="0" height="0" aria-hidden="true"><filter id="paper" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.02"/><feFuncG type="linear" slope="1.075"/><feFuncB type="linear" slope="1.16"/></feComponentTransfer></filter></svg>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="/" aria-label="Kaniz home"><img width="52" height="50" src="/assets/bangbong.svg" alt="">kaniz<span>.</span></a>
+      <nav id="navigation" aria-label="Main">
+        {% for key, url, label in [['overview','/','Home'],['essays','/blog/','Writing'],['work','/work/','Projects'],['about','/about/','About']] %}
+          <a href="{{ url }}"{% if navActive == key %} aria-current="{% if page.url == url %}page{% else %}location{% endif %}"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="tools">
+        <button class="search-open enhancement" aria-label="Search" title="Search" aria-haspopup="dialog">{{ icon('search') }}</button>
+        <a href="/reading-list/" aria-label="Saved essays" title="Saved essays" class="saved-link">{{ icon('bookmark') }}</a>
+        <button id="toggle" class="enhancement" aria-expanded="false" aria-controls="navigation" aria-label="Menu">{{ icon('menu') }}{{ icon('close') }}</button>
+      </div>
     </div>
+  </header>
+  <main id="main-content" class="wrap" tabindex="-1">{{ content | safe }}</main>
+  <footer>
+    <div class="wrap">
+      <span><img src="/assets/bangbong.svg" alt="" width="36" height="34">Made by Kaniz. Supervised by Bangbong.</span>
+      <div class="social">
+        <a href="{{ site.github }}">{{ icon('github') }}GitHub</a>
+        <a href="{{ site.linkedin }}">{{ icon('linkedin') }}LinkedIn</a>
+        <a href="/feed.xml">{{ icon('rss') }}RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-labelledby="search-heading">
+    <div class="dialog-title"><h2 id="search-heading">Search</h2><button class="search-close" aria-label="Close search">{{ icon('close') }}</button></div>
+    <label>{{ icon('search') }}<input id="search-query" type="search" placeholder="Search essays and projects" aria-label="Search essays and projects" autocomplete="off"></label>
+    <p id="search-status" class="sr-only" role="status"></p>
+    <ul id="search-results"></ul>
   </dialog>
-  <p class="sr-only" id="announcement" role="status"></p>
+  <div id="notice" role="status"></div>
+  <div id="announcement" class="sr-only" role="status"></div>
 </body>
 </html>

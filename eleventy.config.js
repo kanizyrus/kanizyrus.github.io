@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 
 export default function(eleventyConfig) {
@@ -7,7 +8,7 @@ export default function(eleventyConfig) {
     type: "atom",
     outputPath: "/feed.xml",
     collection: {
-      name: "posts",
+      name: "feedPosts",
       limit: 20,
     },
     metadata: {
@@ -33,7 +34,21 @@ export default function(eleventyConfig) {
     });
   });
 
-  eleventyConfig.addFilter("recentAfterFeatured", (posts) => posts.slice(1, 4));
+  // The Atom plugin reverses its input before limiting the feed.
+  eleventyConfig.addCollection("feedPosts", api => api.getFilteredByGlob("src/posts/*.md").slice().sort((a, b) => a.date - b.date));
+
+  eleventyConfig.addFilter("latestNotes", posts => posts.slice(0, 3));
+  eleventyConfig.addFilter("nextNote", (posts, url) => {
+    const index = posts.findIndex(post => post.url === url);
+    return index >= 0 && posts.length > 1 ? posts[(index + 1) % posts.length] : null;
+  });
+  eleventyConfig.addFilter("publicationDate", date =>
+    date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+  );
+  eleventyConfig.addFilter("coverImage", (slug, cover) => {
+    const path = cover || `/assets/covers/${slug}.webp`;
+    return path.startsWith("/assets/") && existsSync(`src${path}`) ? path : "/assets/cat-0.webp";
+  });
   eleventyConfig.addFilter("noteCategories", (posts) => [...new Set(posts.map(post => post.data.category).filter(Boolean))].sort());
   eleventyConfig.addFilter("relatedNotes", (posts, urls) => posts.filter(post => urls.includes(post.url)));
 
